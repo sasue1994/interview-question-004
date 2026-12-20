@@ -1,0 +1,95 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSave($event)">
+
+
+    <div>
+        <p>
+            <label>
+                <span> First Name</span>
+                <input type="text" formControlName="fName" />
+            </label>
+            <label>
+                <span> Last Name </span>
+                <input type="text" formControlName="lName" />
+            </label>
+        </p>
+        <p>
+            <label>
+                <span> Email</span>
+                <input type="email" formControlName="email" />
+
+                 <ng-container *ngIf="registerForm.controls.email.touched">
+                      <small class="error" *ngIf="registerForm.controls.email.hasError('required')">Please provide a valid Email</small>
+
+                      <small class="error" *ngIf="registerForm.controls.email.hasError('email')">Email format is Invalid!</small>
+                 </ng-container>
+
+            </label>
+            <label>
+                 <span> Phone</span> 
+                 <input type="tel" formControlName="phoneNo" />
+                
+                     <ng-container *ngIf="registerForm.controls.email.touched">
+                          <small class="error" *ngIf="registerForm.controls.phoneNo.hasError('required')">Please provide a valid Phone</small>
+
+                           <small class="error" *ngIf="registerForm.controls.phoneNo.hasError('pattern')">Phone format is Invalid!</small>
+                    </ng-container>
+            </label>
+        </p>
+                <p>
+            <label>
+                <span>Profile</span> 
+                <input type="file"  (change)="onProfileChange($event)" formControlName="fileRaw" accept="image/*" />
+                   <ng-container *ngIf="registerForm.controls.email.touched">
+                        <small class="error" *ngIf="registerForm.controls.fileRaw.hasError('required')">Please selected any profile</small>
+                </ng-container>
+            </label>
+            <label>
+                Birth Day
+                <input type="date" formControlName="birthDate" />
+                <ng-container *ngIf="registerForm.controls.email.touched">
+                            <small class="error" *ngIf="registerForm.controls.birthDate.hasError('required')">Please provide a valid Birth Day</small>
+                </ng-container>
+            </label>
+        </p>
+        <p>
+            <label>
+                <span>Occuption</span>
+                <select formControlName="occuptionId">
+                    <option value="">โปรดเลือก</option>
+                    <option value="001">พนักงานบริษัทเอกชน</option>
+                    <option value="002">รับราชการ</option>
+                    <option value="003">พนักงานอิสระ</option>
+                    </select>
+                        
+                 <ng-container *ngIf="registerForm.controls.email.touched"> 
+                    <small class="error" *ngIf="registerForm.controls.occuptionId.hasError('required')">Please selected any Occupation</small>
+                </ng-container>
+
+            </label>
+
+
+        </p>
+
+        <p class="radio-group">
+            <label>Sex</label>
+            <label>
+                <input type="radio" formControlName="genderId" value="001" />
+                Male
+            </label>
+
+            <label>
+                <input type="radio" formControlName="genderId" value="003" />
+                Female
+            </label>
+        </p>
+
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="button-save">Save</button>
+        <button type="button" (click)="onClear()">Clear</button>
+    </div>
+
+</form>
+
+<div class="alert-success" [class.alert-error]="alertType() === 'error'" *ngIf="alertMessage()">{{ alertMessage() }}</div>

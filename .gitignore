@@ -1,0 +1,14 @@
+# backend
+backend/mock.db
+*.exe
+
+# frontend
+fontend/node_modules/
+fontend/.angular/
+fontend/dist/
+
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
